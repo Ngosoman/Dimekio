@@ -27,10 +27,16 @@ document.addEventListener("DOMContentLoaded", () => {
     option.textContent = car.name;
     vehicle.appendChild(option);
   });
-  const requestedCar = new URLSearchParams(location.search).get("car");
+  const params = new URLSearchParams(location.search);
+  const requestedCar = params.get("car");
   if (requestedCar) {
     const match = FLEET.find(car => car.id === requestedCar);
     if (match) vehicle.value = match.name;
+  }
+  if (params.get("pickup")) document.getElementById("pickup").value = params.get("pickup");
+  if (params.get("dropoff")) document.getElementById("dropoff").value = params.get("dropoff");
+  if (params.get("service") && [...service.options].some(option => option.value === params.get("service"))) {
+    service.value = params.get("service");
   }
 
   const today = new Date().toISOString().split("T")[0];
@@ -96,4 +102,52 @@ document.addEventListener("DOMContentLoaded", () => {
     showBookingSuccess(url, document.getElementById("whatsapp-fallback"));
     if (!popup) document.getElementById("whatsapp-fallback").focus();
   });
+
+  const contactForm = document.getElementById("contact-form");
+  if (contactForm) {
+    const contactFields = ["contact-name", "contact-phone", "contact-subject", "contact-message"];
+    const buildContactMessage = () => {
+      const name = document.getElementById("contact-name").value.trim();
+      const phone = document.getElementById("contact-phone").value.trim();
+      const subject = document.getElementById("contact-subject").value.trim();
+      const method = document.getElementById("contact-method").value;
+      const message = document.getElementById("contact-message").value.trim();
+      return `*New Website Enquiry - Mchomwamsa Vehicle Transfers & Hire*\n\n*Name:* ${name}\n*Phone:* ${phone}\n*Subject:* ${subject}\n*Preferred contact:* ${method}\n*Message:* ${message}`;
+    };
+
+    contactForm.addEventListener("submit", event => {
+      event.preventDefault();
+      let valid = true;
+      contactFields.forEach(id => {
+        const field = document.getElementById(id);
+        if (!field.value.trim()) {
+          setFieldError(field, "Please complete this field.");
+          valid = false;
+        } else setFieldError(field, "");
+      });
+      const phone = document.getElementById("contact-phone");
+      if (phone.value && !validateKenyanPhone(phone.value)) {
+        setFieldError(phone, "Enter a valid Kenyan number, for example 0712 345 678.");
+        valid = false;
+      }
+      if (!valid) {
+        contactForm.querySelector("[aria-invalid='true']")?.focus();
+        return;
+      }
+      const text = buildContactMessage();
+      const url = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+      const status = document.getElementById("contact-status");
+      status.classList.add("is-visible");
+      status.innerHTML = `Your WhatsApp enquiry is ready. <a href="${url}" target="_blank" rel="noopener noreferrer">Open WhatsApp now</a>.`;
+    });
+
+    const updateEmailLink = () => {
+      const subject = document.getElementById("contact-subject").value.trim() || "Website enquiry";
+      const body = buildContactMessage();
+      document.getElementById("email-fallback").href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    };
+    contactForm.querySelectorAll("input, textarea, select").forEach(field => field.addEventListener("input", updateEmailLink));
+    updateEmailLink();
+  }
 });
