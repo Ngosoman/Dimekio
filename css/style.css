@@ -150,6 +150,9 @@ p { margin-top: 0; }
 .fleet-card__actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .fleet-card__body small { display: block; color: var(--muted); margin-top: 12px; }
 
+.available-strip { display: flex; align-items: center; justify-content: space-between; gap: 16px; background: var(--red-pale); border: 1px solid rgba(198,40,40,.22); border-left: 5px solid var(--red); border-radius: var(--radius); padding: 16px 18px; }
+.available-strip div { display: flex; flex-direction: column; }
+.available-strip strong { font-family: "Poppins", sans-serif; }
 .ride-banner { background: var(--green-900); color: var(--white); border-radius: var(--radius); padding: 38px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px; }
 .ride-banner p { color: rgba(255,255,255,.78); }
 .ride-banner-actions { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -279,6 +282,8 @@ p { margin-top: 0; }
 @media (min-width: 981px) { .header-phone { display: block; } }
 @media (max-width: 760px) {
   .section { padding: 52px 0; }
+  .section-tight { padding: 28px 0; }
+  .page-hero { padding: 44px 0 40px; }
   .container { width: min(calc(100% - 24px), var(--container)); }
   .header-inner, .site-header { height: 72px; }
   .main-nav { top: 72px; }
@@ -290,6 +295,8 @@ p { margin-top: 0; }
   .trust-strip div:nth-child(2) { border-right: 0; }
   .trust-strip div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
   .benefit-grid, .fleet-grid, .location-grid, .testimonial-grid, .steps-grid, .contact-grid { grid-template-columns: 1fr; }
+  .available-strip { align-items: stretch; }
+  .available-strip .btn { min-height: 44px; }
   .ride-banner, .cta-panel { grid-template-columns: 1fr; display: grid; padding: 28px 22px; }
   .stats-strip { grid-template-columns: repeat(2,1fr); }
   .stat:nth-child(2) { border-right: 0; }
