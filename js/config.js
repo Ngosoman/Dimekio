@@ -24,6 +24,7 @@ const SITE = {
 const IMAGES = {
   hero: "Images/hero.jpg",
   probox: "Images/KDK (1).jpg",
+  logo: "Images/logo.svg",
   about: "Images/about.jpg",
   sgr: "Images/sgr.jpg"
 };

@@ -25,6 +25,19 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   document.querySelectorAll("[data-year]").forEach(el => el.textContent = new Date().getFullYear());
 
+  document.querySelectorAll(".brand").forEach(brand => {
+    brand.classList.add("is-logo");
+    if (!brand.querySelector(".brand-logo")) {
+      const logo = document.createElement("img");
+      logo.className = "brand-logo";
+      logo.src = IMAGES.logo;
+      logo.alt = "Dimekio Rides Car Hire and Cabs";
+      logo.width = 240;
+      logo.height = 72;
+      brand.prepend(logo);
+    }
+  });
+
   const header = document.querySelector(".site-header");
   const toggle = document.querySelector(".menu-toggle");
   const nav = document.querySelector(".main-nav");
