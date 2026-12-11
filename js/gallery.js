@@ -1,10 +1,10 @@
 // Add filenames here as you upload photos to /Images.
 // Example: { filename: "trip-01.jpg", category: "Trips and Customers", caption: "A comfortable coastal journey" }
 const GALLERY_IMAGES = [
-  { filename: "KDK (1).jpg", category: "Vehicles", caption: "Toyota Probox at Dimekio Rides" },
-  { filename: "KDK (2).jpg", category: "Vehicles", caption: "Toyota Probox exterior" },
-  { filename: "KDK (3).jpg", category: "Vehicles", caption: "Toyota Probox ready for travel" },
-  { filename: "KDK (4).jpg", category: "Vehicles", caption: "Toyota Probox in Voi" }
+  { filename: "KDK (1).jpg", category: "Vehicles", caption: "Our vehicle at Dimekio Rides" },
+  { filename: "KDK (2).jpg", category: "Vehicles", caption: "Vehicle exterior" },
+  { filename: "KDK (3).jpg", category: "Vehicles", caption: "Vehicle ready for travel" },
+  { filename: "KDK (4).jpg", category: "Vehicles", caption: "Vehicle in Voi" }
 ];
 
 function renderGallery() {

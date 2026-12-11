@@ -1,7 +1,7 @@
 const FLEET = [
   {
     id: "toyota-probox",
-    name: "Toyota Probox",
+    name: "Available Vehicle",
     category: "Economy",
     seats: 5,
     transmission: "Confirm",
