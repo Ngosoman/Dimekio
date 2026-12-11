@@ -15,7 +15,7 @@ const SITE = {
   },
   stats: {
     travellers: 1200,
-    vehicles: 3,
+    vehicles: 1,
     destinations: 7,
     support: 24
   }
@@ -23,8 +23,6 @@ const SITE = {
 
 const IMAGES = {
   hero: "Images/hero.jpg",
-  vitz: "Images/vitz.jpg",
-  noah: "Images/noah.jpg",
   probox: "Images/KDK (1).jpg",
   about: "Images/about.jpg",
   sgr: "Images/sgr.jpg"

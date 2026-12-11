@@ -1,29 +1,5 @@
 const FLEET = [
   {
-    id: "toyota-vitz",
-    name: "Toyota Vitz",
-    category: "Economy",
-    seats: 5,
-    transmission: "Automatic",
-    fuel: "Petrol",
-    bags: 2,
-    image: IMAGES.vitz,
-    description: "An easy, economical choice for town errands, solo travel and relaxed city-to-coast journeys.",
-    features: ["Air conditioning", "Compact for easy parking", "Fuel-conscious ride", "Suitable for 1-4 travellers"]
-  },
-  {
-    id: "toyota-noah",
-    name: "Toyota Noah",
-    category: "Van",
-    seats: 8,
-    transmission: "Automatic",
-    fuel: "Petrol",
-    bags: 5,
-    image: IMAGES.noah,
-    description: "A comfortable people-mover with space for family luggage, airport groups and longer safari trips.",
-    features: ["Air conditioning", "Flexible passenger space", "Generous luggage area", "Suitable for airport and SGR groups"]
-  },
-  {
     id: "toyota-probox",
     name: "Toyota Probox",
     category: "Economy",

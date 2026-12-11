@@ -35,7 +35,7 @@ Add a new object to the `FLEET` array in `js/fleet.js`:
   transmission: "Automatic",
   fuel: "Petrol",
   bags: 2,
-  image: IMAGES.vitz,
+  image: "Images/vehicle.jpg",
   description: "Short vehicle description.",
   features: ["Feature one", "Feature two"]
 }
