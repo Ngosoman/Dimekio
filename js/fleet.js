@@ -50,6 +50,7 @@ function renderFleet(containerId, limit = FLEET.length) {
   const container = document.getElementById(containerId);
   if (!container) return;
   container.innerHTML = FLEET.slice(0, limit).map(fleetCard).join("");
+  container.querySelectorAll(".reveal").forEach(el => el.classList.add("is-visible"));
   bindFleetDetails(container);
 }
 
@@ -115,6 +116,7 @@ document.addEventListener("DOMContentLoaded", () => {
       button.classList.add("is-active");
       const category = button.dataset.fleetFilter;
       container.innerHTML = FLEET.filter(car => category === "All" || car.category === category).map(fleetCard).join("");
+      container.querySelectorAll(".reveal").forEach(el => el.classList.add("is-visible"));
       bindFleetDetails(container);
     }));
   }

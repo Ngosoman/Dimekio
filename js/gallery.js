@@ -23,6 +23,7 @@ function renderGallery() {
       ${item.caption ? `<figcaption>${item.caption}</figcaption>` : ""}
     </figure>`).join("");
 
+  grid.querySelectorAll(".reveal").forEach(el => el.classList.add("is-visible"));
   bindGallery();
 }
 
