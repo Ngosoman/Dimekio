@@ -95,7 +95,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const value = id => get(id)?.value.trim() || "Not provided";
-    const message = `*New Booking Request - Mchomwamsa Vehicle Transfers & Hire*\n\n*Name:* ${value("name")}\n*Phone:* ${value("phone")}\n*Email:* ${value("email")}\n*Service:* ${value("service")}\n*Vehicle:* ${value("vehicle")}\n*Pickup:* ${value("pickup")}\n*Drop-off:* ${value("dropoff")}\n*Pickup date/time:* ${value("pickup-date")} ${value("pickup-time")}\n*Return date/time:* ${["Airport or SGR transfer", "Point-to-point taxi"].includes(service.value) ? "One-way / Not applicable" : `${value("return-date")} ${value("return-time")}`}\n*Passengers:* ${value("passengers")}\n*Notes:* ${value("notes")}\n\nPlease confirm availability and send me a quote. Thank you.`;
+    const message = `*New Booking Request - Dimekio Rides Car Hire & Cabs Voi*\n\n*Name:* ${value("name")}\n*Phone:* ${value("phone")}\n*Email:* ${value("email")}\n*Service:* ${value("service")}\n*Vehicle:* ${value("vehicle")}\n*Pickup:* ${value("pickup")}\n*Drop-off:* ${value("dropoff")}\n*Pickup date/time:* ${value("pickup-date")} ${value("pickup-time")}\n*Return date/time:* ${["Airport or SGR transfer", "Point-to-point taxi"].includes(service.value) ? "One-way / Not applicable" : `${value("return-date")} ${value("return-time")}`}\n*Passengers:* ${value("passengers")}\n*Notes:* ${value("notes")}\n\nPlease confirm availability and send me a quote. Thank you.`;
 
     const url = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(message)}`;
     const popup = window.open(url, "_blank", "noopener,noreferrer");
@@ -112,7 +112,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const subject = document.getElementById("contact-subject").value.trim();
       const method = document.getElementById("contact-method").value;
       const message = document.getElementById("contact-message").value.trim();
-      return `*New Website Enquiry - Mchomwamsa Vehicle Transfers & Hire*\n\n*Name:* ${name}\n*Phone:* ${phone}\n*Subject:* ${subject}\n*Preferred contact:* ${method}\n*Message:* ${message}`;
+      return `*New Website Enquiry - Dimekio Rides Car Hire & Cabs Voi*\n\n*Name:* ${name}\n*Phone:* ${phone}\n*Subject:* ${subject}\n*Preferred contact:* ${method}\n*Message:* ${message}`;
     };
 
     contactForm.addEventListener("submit", event => {

@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const waMessage = "Hello Mchomwamsa Car Hire and Taxi Voi, I would like to request your services. Kindly share availability and a quote. Thank you.";
+  const waMessage = "Hello Dimekio Rides Car Hire and Cabs Voi, I would like to request your services. Kindly share availability and a quote. Thank you.";
   const waUrl = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(waMessage)}`;
 
   document.querySelectorAll("[data-company]").forEach(el => el.textContent = SITE.companyName);

@@ -1,6 +1,11 @@
 // Add filenames here as you upload photos to /Images.
 // Example: { filename: "trip-01.jpg", category: "Trips and Customers", caption: "A comfortable coastal journey" }
-const GALLERY_IMAGES = [];
+const GALLERY_IMAGES = [
+  { filename: "KDK (1).jpg", category: "Vehicles", caption: "Toyota Probox at Dimekio Rides" },
+  { filename: "KDK (2).jpg", category: "Vehicles", caption: "Toyota Probox exterior" },
+  { filename: "KDK (3).jpg", category: "Vehicles", caption: "Toyota Probox ready for travel" },
+  { filename: "KDK (4).jpg", category: "Vehicles", caption: "Toyota Probox in Voi" }
+];
 
 function renderGallery() {
   const grid = document.getElementById("gallery-grid");
@@ -13,7 +18,7 @@ function renderGallery() {
 
   grid.innerHTML = GALLERY_IMAGES.map((item, index) => `
     <figure class="gallery-card reveal" data-category="${item.category || "All"}" data-index="${index}">
-      <img src="Images/${item.filename}" alt="${item.caption || "Mchomwamsa gallery photo"}" loading="lazy" decoding="async" width="800" height="600"
+      <img src="Images/${item.filename}" alt="${item.caption || "Dimekio Rides gallery photo"}" loading="lazy" decoding="async" width="800" height="600"
         onerror="this.closest('.gallery-card').hidden=true">
       ${item.caption ? `<figcaption>${item.caption}</figcaption>` : ""}
     </figure>`).join("");
@@ -68,7 +73,7 @@ function bindGallery() {
     }
     const image = lightbox.querySelector("img");
     image.src = `Images/${item.filename}`;
-    image.alt = item.caption || "Mchomwamsa gallery photo";
+    image.alt = item.caption || "Dimekio Rides gallery photo";
   };
 
   const move = direction => { current = (current + direction + visible.length) % visible.length; showCurrent(); };

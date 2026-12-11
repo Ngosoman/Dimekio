@@ -22,6 +22,18 @@ const FLEET = [
     image: IMAGES.noah,
     description: "A comfortable people-mover with space for family luggage, airport groups and longer safari trips.",
     features: ["Air conditioning", "Flexible passenger space", "Generous luggage area", "Suitable for airport and SGR groups"]
+  },
+  {
+    id: "toyota-probox",
+    name: "Toyota Probox",
+    category: "Economy",
+    seats: 5,
+    transmission: "Confirm",
+    fuel: "Confirm",
+    bags: "Confirm",
+    image: IMAGES.probox,
+    description: "A practical, compact option for airport pickups, town errands and straightforward point-to-point trips.",
+    features: ["Compact and easy to manoeuvre", "Useful luggage space", "Suitable for small groups", "Final vehicle details confirmed before booking"]
   }
 ];
 
@@ -29,7 +41,7 @@ function fleetCard(car) {
   return `
     <article class="fleet-card reveal">
       <div class="fleet-card__image">
-        <img src="${car.image}" alt="${car.name} available from Mchomwamsa Car Hire" loading="lazy" decoding="async" width="640" height="420"
+        <img src="${car.image}" alt="${car.name} available from Dimekio Rides Car Hire" loading="lazy" decoding="async" width="640" height="420"
           onerror="this.parentElement.classList.add('image-missing'); this.remove();">
         <span class="category-badge">${car.category}</span>
       </div>

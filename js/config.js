@@ -1,6 +1,6 @@
 const SITE = {
-  companyName: "Mchomwamsa Vehicle Transfers & Hire Services",
-  shortName: "Mchomwamsa Car Hire & Taxi Voi",
+  companyName: "Dimekio Rides Car Hire & Cabs Voi",
+  shortName: "Dimekio Rides Car Hire & Cabs Voi",
   phone: "+254722727208",
   phoneDisplay: "+254 722 727 208",
   altPhone: "+254738727208",
@@ -15,7 +15,7 @@ const SITE = {
   },
   stats: {
     travellers: 1200,
-    vehicles: 2,
+    vehicles: 3,
     destinations: 7,
     support: 24
   }
@@ -25,6 +25,7 @@ const IMAGES = {
   hero: "Images/hero.jpg",
   vitz: "Images/vitz.jpg",
   noah: "Images/noah.jpg",
+  probox: "Images/KDK (1).jpg",
   about: "Images/about.jpg",
   sgr: "Images/sgr.jpg"
 };

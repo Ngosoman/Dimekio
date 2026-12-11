@@ -1,6 +1,6 @@
-# Mchomwamsa Vehicle Transfers & Hire Services
+# Dimekio Rides Car Hire & Cabs Voi
 
-A complete plain HTML, CSS and JavaScript website for Mchomwamsa Car Hire & Taxi Voi.
+A complete plain HTML, CSS and JavaScript website for Dimekio Rides Car Hire & Cabs Voi.
 
 ## Run locally
 
