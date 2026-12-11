@@ -32,6 +32,12 @@ const FLEET = [
     fuel: "Confirm",
     bags: "Confirm",
     image: IMAGES.probox,
+    gallery: [
+      "Images/KDK (1).jpg",
+      "Images/KDK (2).jpg",
+      "Images/KDK (3).jpg",
+      "Images/KDK (4).jpg"
+    ],
     description: "A practical, compact option for airport pickups, town errands and straightforward point-to-point trips.",
     features: ["Compact and easy to manoeuvre", "Useful luggage space", "Suitable for small groups", "Final vehicle details confirmed before booking"]
   }
@@ -44,6 +50,7 @@ function fleetCard(car) {
         <img src="${car.image}" alt="${car.name} available from Dimekio Rides Car Hire" loading="lazy" decoding="async" width="640" height="420"
           onerror="this.parentElement.classList.add('image-missing'); this.remove();">
         <span class="category-badge">${car.category}</span>
+        ${car.gallery ? `<div class="fleet-card__thumbs" aria-label="${car.name} photos">${car.gallery.map(photo => `<img src="${photo}" alt="" loading="lazy" decoding="async" width="120" height="80" onerror="this.remove()">`).join("")}</div>` : ""}
       </div>
       <div class="fleet-card__body">
         <h3>${car.name}</h3>
@@ -91,7 +98,10 @@ function openFleetModal(car) {
     <div class="fleet-modal__backdrop" data-close-modal></div>
     <div class="fleet-modal__panel">
       <button class="modal-close" type="button" aria-label="Close vehicle details" data-close-modal>&times;</button>
-      <img src="${car.image}" alt="${car.name}" width="640" height="420" onerror="this.style.display='none'">
+      <div class="fleet-modal__gallery">
+        ${car.gallery ? `<div class="fleet-modal__main-image"><img src="${car.image}" alt="${car.name}" width="640" height="420" onerror="this.style.display='none'"></div>
+        <div class="fleet-modal__thumbs">${car.gallery.map((photo, index) => `<button type="button" data-fleet-photo="${photo}" aria-label="View ${car.name} photo ${index + 1}"><img src="${photo}" alt="" width="120" height="80" loading="lazy" onerror="this.remove()"></button>`).join("")}</div>` : `<img src="${car.image}" alt="${car.name}" width="640" height="420" onerror="this.style.display='none'">`}
+      </div>
       <div>
         <span class="eyebrow">${car.category}</span>
         <h2>${car.name}</h2>
@@ -103,6 +113,15 @@ function openFleetModal(car) {
   document.body.appendChild(modal);
   modal.querySelector(".modal-close").focus();
   modal.querySelectorAll("[data-close-modal]").forEach(el => el.addEventListener("click", () => modal.remove()));
+  modal.querySelectorAll("[data-fleet-photo]").forEach(button => button.addEventListener("click", () => {
+    const mainImage = modal.querySelector(".fleet-modal__main-image img");
+    if (mainImage) {
+      mainImage.src = button.dataset.fleetPhoto;
+      modal.querySelectorAll("[data-fleet-photo]").forEach(item => item.classList.remove("is-active"));
+      button.classList.add("is-active");
+    }
+  }));
+  modal.querySelector("[data-fleet-photo]")?.classList.add("is-active");
   modal.addEventListener("keydown", event => {
     if (event.key === "Escape") modal.remove();
   });
