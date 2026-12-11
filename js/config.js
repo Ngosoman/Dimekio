@@ -7,7 +7,7 @@ const SITE = {
   altPhoneDisplay: "+254 738 727 208",
   whatsappNumber: "254722727208",
   email: "amwambingu@gmail.com",
-  hours: "Every day, 6:00 AM - 10:00 PM",
+  hours: "Open 24/7 - Regular office hours: 6:00 AM - 10:00 PM daily - Airport and SGR pickups available around the clock by prior arrangement",
   address: "Voi, Taita Taveta County, Kenya",
   social: {
     facebook: "",
