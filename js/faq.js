@@ -54,6 +54,18 @@ function renderFAQ() {
   };
 
   render("");
+  const faqSchema = document.querySelector('script[type="application/ld+json"]');
+  if (faqSchema) {
+    faqSchema.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": FAQ_DATA.map(item => ({
+        "@type": "Question",
+        "name": item.question,
+        "acceptedAnswer": { "@type": "Answer", "text": item.answer }
+      }))
+    });
+  }
   search?.addEventListener("input", event => render(event.target.value));
 }
 

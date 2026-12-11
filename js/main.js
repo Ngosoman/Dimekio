@@ -97,6 +97,18 @@ document.addEventListener("DOMContentLoaded", () => {
     el.textContent = el.dataset.alt === "true" ? SITE.altPhoneDisplay : SITE.phoneDisplay;
   });
 
+  document.querySelectorAll(".faq-question").forEach(button => {
+    if (button.closest("#faq-list") || button.dataset.boundAccordion) return;
+    button.dataset.boundAccordion = "true";
+    button.addEventListener("click", () => {
+      const item = button.closest(".faq-item");
+      const open = item.classList.toggle("is-open");
+      button.setAttribute("aria-expanded", String(open));
+      const indicator = button.querySelector("span:last-child");
+      if (indicator) indicator.textContent = open ? "−" : "+";
+    });
+  });
+
   document.querySelectorAll("a[href^='#']").forEach(link => {
     link.addEventListener("click", event => {
       const target = document.querySelector(link.getAttribute("href"));
