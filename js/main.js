@@ -30,17 +30,28 @@ document.addEventListener("DOMContentLoaded", () => {
   const nav = document.querySelector(".main-nav");
 
   if (toggle && nav) {
+    const setMobileMenuState = open => {
+      if (window.matchMedia("(max-width: 980px)").matches) {
+        nav.style.transform = open ? "translateX(0)" : "translateX(100%)";
+        nav.style.visibility = open ? "visible" : "hidden";
+        nav.style.pointerEvents = open ? "auto" : "none";
+      }
+    };
+    setMobileMenuState(false);
+
     toggle.addEventListener("click", () => {
       const open = toggle.getAttribute("aria-expanded") === "true";
       toggle.setAttribute("aria-expanded", String(!open));
       toggle.setAttribute("aria-label", open ? "Open menu" : "Close menu");
       nav.classList.toggle("is-open", !open);
+      setMobileMenuState(!open);
       document.body.classList.toggle("menu-open", !open);
     });
     nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
       toggle.setAttribute("aria-expanded", "false");
       toggle.setAttribute("aria-label", "Open menu");
       nav.classList.remove("is-open");
+      setMobileMenuState(false);
       document.body.classList.remove("menu-open");
     }));
   }
