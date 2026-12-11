@@ -54,10 +54,6 @@ document.addEventListener("DOMContentLoaded", () => {
   updateServiceFields();
 
   form.addEventListener("submit", event => {
-    event.preventEvent;
-  });
-
-  form.addEventListener("submit", event => {
     event.preventDefault();
     let valid = true;
     const get = id => document.getElementById(id);
@@ -93,7 +89,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const value = id => get(id)?.value.trim() || "Not provided";
-    const message = `*New Booking Request - Mchomwamsa Vehicle Transfers & Hire*\n\n*Name:* ${value("name")}\n*Phone:* ${value("phone")}\n*Email:* ${value("email")}\n*Service:* ${value("service")}\n*Vehicle:* ${value("vehicle")}\n*Pickup:* ${value("pickup")}\n*Drop-off:* ${value("dropoff")}\n*Pickup date/time:* ${value("pickup-date")} ${value("pickup-time")}\n*Return date/time:* ${service.value.includes("transfer") || service.value === "Point-to-point taxi" ? "One-way / Not applicable" : `${value("return-date")} ${value("return-time")}`}\n*Passengers:* ${value("passengers")}\n*Notes:* ${value("notes")}\n\nPlease confirm availability and send me a quote. Thank you.`;
+    const message = `*New Booking Request - Mchomwamsa Vehicle Transfers & Hire*\n\n*Name:* ${value("name")}\n*Phone:* ${value("phone")}\n*Email:* ${value("email")}\n*Service:* ${value("service")}\n*Vehicle:* ${value("vehicle")}\n*Pickup:* ${value("pickup")}\n*Drop-off:* ${value("dropoff")}\n*Pickup date/time:* ${value("pickup-date")} ${value("pickup-time")}\n*Return date/time:* ${["Airport or SGR transfer", "Point-to-point taxi"].includes(service.value) ? "One-way / Not applicable" : `${value("return-date")} ${value("return-time")}`}\n*Passengers:* ${value("passengers")}\n*Notes:* ${value("notes")}\n\nPlease confirm availability and send me a quote. Thank you.`;
 
     const url = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(message)}`;
     const popup = window.open(url, "_blank", "noopener,noreferrer");
