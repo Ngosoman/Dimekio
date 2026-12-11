@@ -37,6 +37,8 @@ document.addEventListener("DOMContentLoaded", () => {
         nav.style.pointerEvents = open ? "auto" : "none";
       }
     };
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open menu");
     setMobileMenuState(false);
 
     toggle.addEventListener("click", () => {
