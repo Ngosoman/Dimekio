@@ -35,14 +35,14 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   if (params.get("pickup")) document.getElementById("pickup").value = params.get("pickup");
   if (params.get("dropoff")) document.getElementById("dropoff").value = params.get("dropoff");
-  if (params.get("service") && [...service.options].some(option => option.value === params.get("service"))) {
-    service.value = params.get("service");
-  }
 
   const today = new Date().toISOString().split("T")[0];
   document.querySelectorAll('input[type="date"]').forEach(input => input.min = today);
 
   const service = document.getElementById("service");
+  if (params.get("service") && [...service.options].some(option => option.value === params.get("service"))) {
+    service.value = params.get("service");
+  }
   const pickupDate = document.getElementById("pickup-date");
   const returnDate = document.getElementById("return-date");
   const returnTime = document.getElementById("return-time");

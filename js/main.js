@@ -63,7 +63,8 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.querySelectorAll("[data-count]").forEach(el => {
-    const target = Number(el.dataset.count);
+    const configuredTarget = SITE.stats?.[el.dataset.count];
+    const target = configuredTarget ?? Number(el.dataset.count);
     const suffix = el.dataset.suffix || "";
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduceMotion) {
