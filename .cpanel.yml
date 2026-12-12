@@ -5,4 +5,4 @@ deployment:
     - /bin/cp -R css $DEPLOYPATH
     - /bin/cp -R js $DEPLOYPATH
     - /bin/cp -R Images $DEPLOYPATH
-    - /bin/cp index.html 404.html fleet.html booking.html gallery.html locations.html about.html faq.html contact.html sgr-transfers.html $DEPLOYPATH
+    - /bin/cp index.html 404.html fleet.html booking.html gallery.html locations.html about.html faq.html contact.html sgr-transfers.html robots.txt sitemap.xml $DEPLOYPATH
